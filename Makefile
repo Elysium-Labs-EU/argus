@@ -140,9 +140,16 @@ check-golangci-pin: ## Fail if any consumer resolves golangci-lint's version fro
 check-arrow-notation: ## Fail if markdown prose contains arrow notation (->, <-, →, ←, &rarr;, &larr;)
 	bash scripts/check-arrow-notation.sh
 
-setup: ## Install dev tools (golangci-lint, nilaway, go-crap, ast-grep) — same versions as eos/themis
+setup: ## Install dev tools (golangci-lint, lefthook, nilaway, go-crap, ast-grep) — same versions as eos/themis
 	@echo "Installing golangci-lint $(GOLANGCI_LINT_VERSION)..."
 	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION)
+	@echo "Installing lefthook..."
+	@version=$$(sed -n 's/^min_version: //p' lefthook.yml); \
+		if [ "$$(lefthook version 2>/dev/null)" = "$$version" ]; then \
+			echo "  lefthook $$version already installed"; \
+		else \
+			go install "github.com/evilmartians/lefthook/v2@v$$version"; \
+		fi
 	@echo "Installing nilaway..."
 	go install go.uber.org/nilaway/cmd/nilaway@latest
 	@echo "Installing go-crap (change-risk analysis)..."
