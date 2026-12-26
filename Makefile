@@ -148,7 +148,7 @@ setup: ## Install dev tools (golangci-lint, lefthook, nilaway, go-crap, ast-grep
 		if [ "$$(lefthook version 2>/dev/null)" = "$$version" ]; then \
 			echo "  lefthook $$version already installed"; \
 		else \
-			go install "github.com/evilmartians/lefthook/v2@v$$version"; \
+			GOTOOLCHAIN=auto go install "github.com/evilmartians/lefthook/v2@v$$version"; \
 		fi
 	@echo "Installing nilaway..."
 	go install go.uber.org/nilaway/cmd/nilaway@latest
