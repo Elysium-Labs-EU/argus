@@ -12,7 +12,7 @@ cd argus
 make setup
 ```
 
-`make setup` installs the development toolchain (golangci-lint, nilaway, go-crap, ast-grep). Run `make help` to see all available targets; always prefer a make target over raw `go` or tool commands.
+`make setup` installs the development toolchain (golangci-lint, lefthook, nilaway, go-crap, ast-grep). Run `make help` to see all available targets; always prefer a make target over raw `go` or tool commands.
 
 ## Making Changes
 
